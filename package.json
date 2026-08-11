@@ -1,0 +1,17 @@
+{
+  "name": "toollint-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lint tool-calling JSON schemas for missing required fields.",
+  "author": "Aoi Lim",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --test --experimental-strip-types tests/lint.test.ts",
+    "lint": "node --experimental-strip-types --check src/lint.ts && node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check src/fetch.ts"
+  }
+}
