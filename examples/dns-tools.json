@@ -1,0 +1,29 @@
+[
+  {
+    "name": "dns_record_create",
+    "description": "Create a DNS record.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "zone": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["A", "AAAA", "CNAME", "TXT"] },
+        "ttl": { "type": "integer", "minimum": 30 }
+      },
+      "required": ["zone", "name", "type"]
+    }
+  },
+  {
+    "name": "dns_record_update",
+    "description": "Update an existing DNS record.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "record_id": { "type": "string" },
+        "name": { "type": "string" },
+        "ttl": { "type": "integer", "minimum": 30 }
+      },
+      "required": ["record_id", "zone", "name"]
+    }
+  }
+]
